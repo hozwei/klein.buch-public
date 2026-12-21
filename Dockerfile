@@ -47,7 +47,7 @@ RUN pnpm build \
 # ---------------------------------------------------------------------------
 # Server
 # ---------------------------------------------------------------------------
-FROM rust:1.99.1-trixie@sha256:931c2c0531a8b143e044f0f3914dfe802f15bb3d1955f0b657e9359327ac2ffc AS server
+FROM rust:1.100.0-trixie@sha256:e84068000361bf3d4a5ba2b7647f62893528b1eb9f847d7a23b493f5ce8ea254 AS server
 RUN apt-get update \
  && apt-get install -y --no-install-recommends pkg-config perl make \
  && rm -rf /var/lib/apt/lists/*
@@ -70,7 +70,7 @@ RUN cargo auditable build --release --locked --bin klein-buch-server \
 # ---------------------------------------------------------------------------
 # Java-Laufzeit (jlink) für KoSIT-Validator und Mustang
 # ---------------------------------------------------------------------------
-FROM eclipse-temurin:21.0.12_8-jdk@sha256:92a2a4d7a928d057e7bd999c418d66c26a34eb9a0442f3ab67721c3f88110b2d AS jre
+FROM eclipse-temurin:21.0.13.1_2-jdk@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d AS jre
 COPY src-tauri/sidecar/versions.json /tmp/versions.json
 RUN MODULES=$(sed -n 's/.*"jlink_modules": *"\([^"]*\)".*/\1/p' /tmp/versions.json) \
  && test -n "$MODULES" \
@@ -80,7 +80,7 @@ RUN MODULES=$(sed -n 's/.*"jlink_modules": *"\([^"]*\)".*/\1/p' /tmp/versions.js
 # ---------------------------------------------------------------------------
 # Werkzeug für die Lizenzseite (parallel zum Server-Build)
 # ---------------------------------------------------------------------------
-FROM rust:1.99.1-trixie@sha256:931c2c0531a8b143e044f0f3914dfe802f15bb3d1955f0b657e9359327ac2ffc AS legal-tools
+FROM rust:1.100.0-trixie@sha256:e84068000361bf3d4a5ba2b7647f62893528b1eb9f847d7a23b493f5ce8ea254 AS legal-tools
 RUN cargo install cargo-about --locked --version 0.9.2 --features cli
 
 # ---------------------------------------------------------------------------
