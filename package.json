@@ -24,17 +24,17 @@
   "repository": "https://github.com/hozwei/klein.buch-public",
   "dependencies": {
     "marked": "^15.0.7",
-    "minisearch": "^7.1.2"
+    "minisearch": "^7.3.0"
   },
   "devDependencies": {
-    "@sveltejs/adapter-static": "^4.0.0",
-    "@sveltejs/kit": "^3.1.0",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@types/node": "^24.19.2",
-    "svelte": "^5.57.2",
-    "svelte-check": "^4.7.7",
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^24.19.5",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
     "typescript": "~6.0.3",
-    "vite": "^8.3.5",
-    "vitest": "^5.0.5"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }
